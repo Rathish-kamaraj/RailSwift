@@ -1,0 +1,238 @@
+/* Ticket.css */
+.ticket-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.ticket-container {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border-left: 8px solid var(--primary-blue);
+  position: relative;
+}
+
+.ticket-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.ticket-top {
+  padding: 2rem;
+  border-bottom: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  position: relative;
+}
+
+/* Semi-circles for the cut-out effect on tickets */
+.ticket-top::before, .ticket-top::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--bg-main);
+  border-radius: 50%;
+  z-index: 10;
+}
+.ticket-top::before { left: -15px; }
+.ticket-top::after { right: -15px; }
+
+.station-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.station-text {
+  text-align: center;
+  position: relative;
+  cursor: help;
+}
+
+/* Tooltip for full station names */
+.station-text .tooltip {
+  visibility: hidden;
+  background-color: var(--text-dark);
+  color: #fff;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; 
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.station-text:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.journey-line {
+  flex: 1;
+  margin: 0 2rem;
+  height: 2px;
+  background-color: var(--primary-blue);
+  position: relative;
+}
+
+.journey-line::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #f8fafc;
+  padding: 0 10px;
+  color: var(--primary-blue);
+  font-weight: bold;
+}
+
+.ticket-body {
+  padding: 2rem;
+  display: flex;
+  gap: 2rem;
+}
+
+.ticket-details {
+  flex: 2;
+}
+
+.passenger-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.passenger-table th {
+  text-align: left;
+  padding-bottom: 0.5rem;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 500;
+}
+
+.passenger-table td {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bg-main);
+  font-weight: 500;
+}
+
+.ticket-sidebar {
+  flex: 1;
+  border-left: 1px solid var(--border-color);
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-container {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+}
+
+.barcode-container {
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ticket-footer-dark {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+/* Status Badges */
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.badge.confirmed { background: #dcfce7; color: #166534; }
+.badge.waiting { background: #ffedd5; color: #9a3412; }
+.badge.cancelled { background: #fee2e2; color: #991b1b; }
+
+/* Animated Loading */
+.loading-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+
+.train-loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--primary-light);
+  border-top: 4px solid var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ticket-body {
+    flex-direction: column;
+  }
+  .ticket-sidebar {
+    border-left: none;
+    border-top: 1px dashed var(--border-color);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+  .station-info {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .journey-line {
+    width: 2px;
+    height: 40px;
+    margin: 1rem 0;
+  }
+  .journey-line::after {
+    content: '↓';
+  }
+  .ticket-footer-dark {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}

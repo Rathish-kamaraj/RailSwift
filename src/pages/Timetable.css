@@ -1,0 +1,95 @@
+.timetable-page .timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timetable-page .timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--border-color);
+}
+
+.timetable-page .timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.timetable-page .timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timetable-page .timeline-item:last-child::before {
+  content: '';
+  position: absolute;
+  left: -25px; /* 7px (timeline offset) - 32px (padding) etc handled by CSS naturally below */
+}
+
+.timetable-page .timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 4px solid var(--primary-blue);
+  z-index: 1;
+}
+
+.timetable-page .timeline-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: var(--bg-main);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.timetable-page .station-info h4 {
+  margin-bottom: 0.2rem;
+}
+
+.timetable-page .time-info {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.timetable-page .time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.timetable-page .time-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.timetable-page .time-value {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+@media (max-width: 600px) {
+  .timetable-page .timeline-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .timetable-page .time-info {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .timetable-page .time-block {
+    align-items: flex-start;
+  }
+}
